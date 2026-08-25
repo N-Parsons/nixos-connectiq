@@ -1,6 +1,6 @@
 # ConnectIQ SDK and Development on NixOS
 
-This repo provides a package and shells for using the ConnectIQ SDK Manager and SDKs on NixOS.
+This repo provides a package, shells, and flakes for using the ConnectIQ SDK Manager and SDKs on NixOS.
 
 **Note:** Both the SDK Manager and SDKs depend on outdated packages, including two that are marked as insecure (`webkitgtk_4_0` and `libsoup` 2.4) which are automatically configured to be permitted in this context. This repo automatically uses `nixos-24.11` to provide these old packages.
 
@@ -29,17 +29,16 @@ You can then launch `Garmin ConnectIQ SDK Manager` or run `sdkmanager` from the 
 
 Alternatively, you can run the SDK Manager from a temporary shell without installing it - you only need the SDK Manager for downloading/updating SDKs and devices, so this is still a reasonable approach.
 
-- Copy `connectiq-sdkmanager/shell.nix` to your preferred location (or leave it where it is).
+- Copy `connectiq-sdkmanager/shell.nix` or `connectiq-sdkmanager/flake.nix` to your preferred location (or leave it where it is).
 - Unpack the zip file in the same location.
-- Start the shell: `nix-shell`
+- Start the shell/flake: `nix-shell` or `nix develop`
 - Run the SDK Manager: `bin/sdkmanager`
 
 The shell is also an excellent method for troubleshooting bugs that can occur when using old/mismatched packages (e.g. EGL_BAD_PARAMETER errors), since it saves rebuilding your system repeatedly.
 
-
 ## Using the SDK
 
-A development shell is provided in `connectiq-development/shell.nix`.
+A development shell is provided in `connectiq-development/shell.nix` and `connectiq-development/flake.nix`.
 
 The shell automatically checks which SDK is selected and configures the `PATH` to use the appropriate SDK so that you can run commands (e.g. `monkeyc`, `monkeydo`, `connectiq`).
 

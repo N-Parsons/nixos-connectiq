@@ -3,7 +3,9 @@
 let
   legacyPkgs = import (builtins.fetchTarball {
     url = "https://github.com/NixOS/nixpkgs/archive/nixos-24.11.tar.gz";
+    sha256 = "1s2gr5rcyqvpr58vxdcb095mdhblij9bfzaximrva2243aal3dgx";
   }) {
+    system = pkgs.stdenv.hostPlatform.system;
     config = {
       permittedInsecurePackages = [
         "libsoup-2.74.3"
